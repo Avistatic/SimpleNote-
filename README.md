@@ -9,6 +9,6 @@ A simple note-taking app built with HTML, CSS and JavaScript.
 - Installable, works offline
 
 ## Try it
-https://avistatic.github.io/SimpleNote/
+https://avistatic.github.io/SimpleNote-/
 
 Notes are saved only in your browser.
