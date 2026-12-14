@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  
+  <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="theme-color" content="#000000">
+      <link rel="manifest" href="manifest.json">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Lora&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="style.css">
+      <title>SimpleNote.abi</title>
+  </head>
+  
+  <body>
+    <!-- search and new -->
+    <nav class="topbar">
+      
+      <div id="searchBarOpen">
+        <button id="srchglass">
+          S
+        </button>
+      </div>
+      
+      <div id="navbox">
+        <input type="search" id="search">
+      </div>
+      <div class="new">
+        <button id="new-note">+</button>
+      </div>
+      
+    </nav>
+    
+    <div class="main">
+      <div id="list">
+          <div class="notecard">
+            <div class="cardBtns">
+              
+            <button class="editThisNote">/</button>
+            <button class="delThisNote">×</button>
+              
+            </div>  
+            <h3 class="title">
+            </h3>
+            
+            <div class="prev-box">
+              <p class="preview">
+              </p>
+            </div>
+            <footer class="lastedit">
+              last edit: 12-01-2005</footer>
+          </div>
+        </div>
+      
+      <button id="scrolltoTop">↑</button>
+     
+      <!-- delete confirmation -->
+      <div class="hiddenPopBg">       
+        <div class="confirmation">
+          <h3 class="suretodel">Are you sure ?</h3>
+          <button class="delSure">Yes</button>
+          <button class="noDelete">No</button>
+        </div>
+      </div>
+
+<!-- close editor confirmation -->
+      <div class="hidbgCloseEd">       
+        <div class="hiddenCloseEd">
+          
+          <h3 class="suretoClose">Leave without save ?</h3>
+          <button class="clSure">Yes</button>
+          <button class="noStay">No</button>
+        
+        </div>
+      </div>
+      
+      <template id="note-card">
+        <div class="notecard">
+            <div class="cardBtns">
+              
+            <button class="editThisNote">/</button>
+            <button class="delThisNote">×</button>
+              
+            </div>  
+            <h3 class="title">
+              New
+            </h3>
+            
+            <div class="prev-box">
+              <p class="preview">
+                Text
+              </p>
+            </div>
+            <footer class="lastedit">
+              last edit: 12-01-2005</footer>
+          </div>
+      </template>
+    </div>
+    <div class="hiddenEdit">
+      <input class="titleInput" type="text" maxlength="100" placeholder="Title (character limit:100)">
+      <hr>
+      <textarea class="bodyInput" spellcheck="false" placeholder="Start writing..."></textarea>
+      
+      <div class="editorBotBar">        
+        <button id="exitEditorNosave">×</button>
+        <button id="editorTheme"></button>
+        <button id="saveNcloseEditor">~</button>
+      </div>
+      
+    </div>
+    <script src="main.js">
+      
+    </script>
+  </body>
+  
+</html>

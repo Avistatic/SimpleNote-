@@ -1,0 +1,462 @@
+:root {
+  --bg-clr: #000000;
+  --text-clr: #ffffff;
+}
+
+:root.swapped {
+  --bg-clr: #ffffff;
+  --text-clr: #000000;
+}
+
+body {
+  min-height: 100dvh;
+  row-gap: 30px;
+  align-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  background-color: hwb(19 84% 2%);
+}
+
+.topbar {
+  display: flex;
+  position: sticky;
+  padding: 0px 10px;
+  box-sizing: border-box;
+  top: 0;
+  z-index:10;
+  justify-content: space-between;
+  align-content:center;
+  align-items: center;
+  border: 2px solid lab(0% 0 0 / 0);
+  border-radius: 20px;
+  width: 100%;
+  height: 70px;
+  margin: 0 auto;
+  column-gap: 35px;
+}
+
+#navbox {
+ visibility: hidden;
+ 
+}
+
+input#search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0px 10px;
+  border-radius: 20px;
+  
+  border: 5px solid rgb(252, 201, 201);
+  outline: none;
+  
+  caret-shape: auto;
+  caret-color: hwb(0 1% 99% / 0.7803921568627451);
+}
+
+#searchBarOpen {
+  border: none;
+  display:flex;
+  justify-content: center;
+  align-content:center;
+  align-items: center;
+  
+  width: 50px;
+  height:50px;
+
+  border-radius: 50%;
+  
+}
+
+.new {
+  border: none;
+  display:flex;
+  justify-content: center;
+  align-content:center;
+  align-items: center;
+  
+  width: 50px;
+  height:50px;
+
+  border-radius: 50%;
+  
+}
+label{
+  font-size: 10px;
+  
+  font-family: monospace;
+}
+
+#new-note {
+  border-radius: 50%;
+  width: 50px;
+  height:50px;
+  background-color: hwb(0 73% 0% / 0.6313725490196078);
+  border: 2px solid black;
+}
+#srchglass {
+  border-radius: 50%;
+  width: 50px;
+  height:50px;
+  background-color: hwb(0 73% 0% / 0.6313725490196078);
+  border: 2px solid black;
+}
+.main {
+  align-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.main, #list {
+  width: 100%;
+  display: flex;
+  row-gap: 20px;
+  flex-direction: column-reverse;
+}
+.notecard {
+  border: 2px solid black;
+  border-radius: 10px;
+  min-height: 150px;
+  width: 95%;
+  margin: 0 auto;
+  max-width: 100%;
+  background-color: white;
+  
+}
+
+.cardhighlit {
+  border: 2px solid hwb(219 6% 9%);
+  border-radius: 10px;
+  min-height: 150px;
+  width: 95%;
+  margin: 0 auto;
+  max-width: 100%;
+  background-color: white;
+  box-shadow: 3px -3px 5px 5px hwb(0 16% 1%);
+}
+.cardBtns {
+  display: flex;
+  flex-direction: row-reverse;
+  padding-right: 5px;
+  column-gap: 10px;
+}
+.editThisNote {
+  margin: 5px 0px;
+  border-radius: 50%;
+  width: 30px;
+  height:30px;
+  border: 1px solid black;
+  background-color: lab(0% 0 0);
+  color: white;
+}
+.delThisNote {
+  margin: 5px 5px;
+  border-radius: 50%;
+  width: 30px;
+  height:30px;
+  border: 1px solid black;
+  background-color: lab(0% 0 0);
+  color: white;
+}
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp:2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+/*   border: 2px solid black; */
+  border-radius: 5px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 2px;
+  width: 80%;
+}
+.prev-box {
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0 5px;
+}
+.preview {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp:2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.lastedit {
+  
+  text-align: right;
+  font-size: 12px;
+  font-style: italic;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+#scrolltoTop {
+  border-radius: 10%;
+  width: 60px;
+  height:60px;
+  background-color: lab(0% 0 0 / 0.7294117647058823);
+  border: 2px solid white;
+  font-style: bold;
+  font-size: 40px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 8px;
+  z-index: 20;
+  position: fixed;
+  bottom: 40px;
+  left: 20px;
+}
+
+
+.confirmation {
+  
+  color: white;
+  display: flex;
+  z-index: 99;
+  position: fixed;
+  width: 90%;
+  max-width: 430px;
+  box-sizing: border-box;
+  height: 300px;
+  background-color: lab(0% 0 0 / 0.8);
+  bottom: 25%;
+  border-radius: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 20px;
+  border: 10px double hwb(0 100% 0%);
+}
+
+.delSure{
+  border-radius: 20px;
+  
+  width: 200px;
+  height:50px;
+  background-color: hwb(0 100% 0%);
+  border: 2px solid hwb(0 100% 0%);
+}
+
+.noDelete{
+  border-radius: 20px;
+  width: 200px;
+  height:50px;
+  background-color: hwb(0 100% 0%);
+  border: 2px solid hwb(0 100% 0%);
+}
+
+.popbg {
+  position: fixed;
+  inset: 0;                 /* cover the whole screen */
+  z-index: 40;              /* above cards and navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: hwb(0 100% 0% / 0.5882352941176471);
+  backdrop-filter: blur(1px);
+  touch-action: none;
+}
+
+.editormode {
+  display: flex;
+  flex-direction: column;
+
+  padding: 10px 10px;
+  box-sizing: border-box;
+  top: 0;
+  
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--bg-clr);
+  z-index: 30;
+  
+  position: fixed;
+  
+  margin:0 auto;
+  row-gap: 20px;
+}
+
+.titleInput{
+  width: 87%;
+  height: 70px;
+  font-size: 20px;
+  font-family: 'Lora', serif;
+  background-color: var(--bg-clr);
+  outline: none;
+  border-radius: 10px;
+  padding: 0px 10px;
+  caret-color: var(--text-clr);
+  color: var(--text-clr);
+  border: none;
+}
+
+.titleInput::placeholder {
+  font-style: italic;
+}
+
+hr {
+  width: 90%;
+  
+}
+.bodyInput {
+  width: 90%;
+  flex: 1 0 auto;   /* fill the space, never shrink */
+  resize: none;     /* removes the corner handle */
+  overflow: hidden;
+  outline: none;
+  border-radius: 10px;
+  background-color: var(--bg-clr);
+  caret-color: var(--text-clr);
+  color: var(--text-clr);
+  border: none;
+  overflow-y: auto;
+  font-size: 16px;
+  font-family: 'Lora', serif;
+  line-height: 20px;
+}
+
+.bodyInput::placeholder {
+  font-style: italic;
+}
+
+.editorBotBar{
+  display: flex;
+  z-index: 32;
+  height: 60px;
+  border: 1px solid white;
+  width: 80%;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 50px;
+}
+
+#saveNcloseEditor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 50px;
+  height:50px;
+  color: var(--bg-clr);
+  background-color: var(--text-clr);
+  border: none;
+  z-index: 32;
+  bottom: 30px;
+  right: 10px;
+  font-size:20px;
+}
+
+#editorTheme {
+  border-radius: 50%;
+  width: 50px;
+  height:50px;
+  background-color: var(--text-clr);
+  border: none;
+  z-index: 32;
+  bottom: 30px;
+  right: 10px;
+  font-size:20px;
+}
+
+#exitEditorNosave {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  
+  border-radius: 50%;
+  width: 50px;
+  height:50px;
+  color: var(--bg-clr);
+  background-color: var(--text-clr);
+  border: none;
+  z-index: 32;
+  bottom: 30px;
+  right: 10px;
+  font-size: 20px;
+}
+
+
+.confirmCloseEd {
+  
+  color: white;
+  display: flex;
+  z-index: 99;
+  position: fixed;
+  width: 90%;
+  max-width: 430px;
+  box-sizing: border-box;
+  height: 300px;
+  background-color: lab(0% 0 0 / 0.8);
+  bottom: 25%;
+  border-radius: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 20px;
+  border: 10px double hwb(0 100% 0%);
+  
+}
+
+.CloseEdpopbg {
+  position: fixed;
+  inset: 0;                 /* cover the whole screen */
+  z-index: 40;              /* above cards and navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  backdrop-filter: brightness(50%);
+  touch-action: none;
+}
+
+.clSure {
+  border-radius: 20px;
+  width: 200px;
+  height:50px;
+  background-color: hwb(0 100% 0%);
+  border: 2px solid hwb(0 100% 0%);
+}
+
+.noStay {
+  border-radius: 20px;
+  width: 200px;
+  height:50px;
+  background-color: hwb(0 100% 0%);
+  border: 2px solid hwb(0 100% 0%);
+}
+
+.hiddenCloseEd {
+  display: none;
+}
+
+.hiddenPopBg {
+  display: none;
+}
+
+#hidelist {
+  display: none;
+}
+.hide {
+  display: none;
+}
+.hiddenEdit {
+  display: none;
+}
+
+.hidbgCloseEd {
+  display: none;
+}
