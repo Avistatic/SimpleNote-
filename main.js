@@ -134,8 +134,14 @@ function clEditorNosavePopup() {
     closepopupBglay.classList.remove("CloseEdpopbg");
     closepopupBglay.classList.add("hidbgCloseEd");
   };
-  
 }
+
+window.handleAndroidBack = function () {
+  if (!document.querySelector(".editormode")) return false;
+  if (document.querySelector(".CloseEdpopbg")) return true;
+  clEditorNosavePopup();
+  return true;
+};
 
 // edit and save 
 function openEditor(id) {
@@ -193,7 +199,7 @@ document.getElementById("editorTheme").onclick = () => {
 
 
 
-if ("serviceWorker" in navigator) {
+if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
 }
 
