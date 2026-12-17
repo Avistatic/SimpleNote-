@@ -98,6 +98,11 @@ let heldCard = null;
 let dragging = false;
 let startY = 0;
 
+function middle(el) {
+  const rect = el.getBoundingClientRect();
+  return rect.top + rect.height / 2;
+}
+
 list.addEventListener('pointerdown', (e) => {
   if (!e.isPrimary) return; // ignore a second finger
   if (sbar.value) return;
@@ -115,13 +120,8 @@ list.addEventListener('pointerdown', (e) => {
 });
 
 window.addEventListener('pointermove', (e) => {
-  function middle(el) {
-  const r = el.getBoundingClientRect();
-  return r.top + r.height / 2;
-}
+  if (!dragging || !heldCard || !e.isPrimary) return;
 
-window.addEventListener('pointermove', (e) => {
-  if (!dragging || !e.isPrimary) return;
   heldCard.style.transform = `translateY(${e.clientY - startY}px)`;
 
   const above = heldCard.nextElementSibling;     // list is column-reverse
@@ -139,7 +139,6 @@ window.addEventListener('pointermove', (e) => {
   // keep the dragged card under your finger
   startY += heldCard.offsetTop - oldTop;
   heldCard.style.transform = `translateY(${e.clientY - startY}px)`;
-});
 });
 
 // block scrolling only while dragging
@@ -272,6 +271,93 @@ document.getElementById("editorTheme").onclick = () => {
   localStorage.setItem("swapped", on ? "1" : "0");
 };
 
+const backupStatus = document.getElementById("backupStatus");
+const restoreFile = document.getElementById("restoreFile");
+
+function showBackupStatus(message) {
+  backupStatus.textContent = message;
+}
+
+function createBackup() {
+  return JSON.stringify({
+    format: "simplenote-backup",
+    version: 1,
+    notes,
+    swapped: localStorage.getItem("swapped") === "1"
+  }, null, 2);
+}
+
+function restoreNotesFromBackup(contents) {
+  try {
+    const backup = JSON.parse(contents);
+    if (backup?.format !== "simplenote-backup" ||
+        backup.version !== 1 ||
+        !Array.isArray(backup.notes) ||
+        !backup.notes.every(note =>
+          Number.isSafeInteger(note?.id) &&
+          typeof note.title === "string" &&
+          typeof note.text === "string" &&
+          typeof note.date === "string")) {
+      throw new Error("This is not a valid SimpleNote backup.");
+    }
+
+    localStorage.setItem("notes", JSON.stringify(backup.notes));
+    if (typeof backup.swapped === "boolean") {
+      localStorage.setItem("swapped", backup.swapped ? "1" : "0");
+      root.classList.toggle("swapped", backup.swapped);
+    }
+    notes = backup.notes;
+    showNotes();
+    showBackupStatus("Backup restored.");
+  } catch (error) {
+    showBackupStatus(error.message || "Could not restore this backup.");
+  }
+}
+
+window.restoreNotesFromBackup = restoreNotesFromBackup;
+window.onBackupResult = (success, message) => {
+  showBackupStatus(message || (success ? "Backup complete." : "Backup canceled."));
+};
+
+document.getElementById("backupNotes").addEventListener("click", () => {
+  showBackupStatus("Choose where to save the backup.");
+  if (window.AndroidBackup) {
+    window.AndroidBackup.saveBackup(createBackup());
+    return;
+  }
+
+  const blob = new Blob([createBackup()], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "simplenote-backup.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 0);
+  showBackupStatus("Backup downloaded.");
+});
+
+document.getElementById("restoreNotes").addEventListener("click", () => {
+  if (window.AndroidBackup) {
+    showBackupStatus("Choose a SimpleNote backup file.");
+    window.AndroidBackup.restoreBackup();
+    return;
+  }
+  restoreFile.click();
+});
+
+restoreFile.addEventListener("change", async () => {
+  const file = restoreFile.files[0];
+  if (!file) return;
+  restoreNotesFromBackup(await file.text());
+  restoreFile.value = "";
+});
+
+if (window.AndroidBackup &&
+    notes.length === 0 &&
+    localStorage.getItem("restorePromptShown") !== "1") {
+  localStorage.setItem("restorePromptShown", "1");
+  showBackupStatus("Choose an existing backup to restore, or cancel to start fresh.");
+  window.AndroidBackup.restoreBackup();
+}
 
 
 if ("serviceWorker" in navigator) {

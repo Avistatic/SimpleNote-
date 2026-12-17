@@ -34,8 +34,14 @@ RES_DIR=$BUILD_DIR/res
 ASSETS_DIR=$BUILD_DIR/assets
 APK_BASE=$BUILD_DIR/unsigned.apk
 APK_ALIGNED=$BUILD_DIR/aligned.apk
-KEYSTORE=$BUILD_DIR/debug.keystore
+CLASSES_JAR=$BUILD_DIR/classes.jar
 DEX_TOOL=
+
+: "${ANDROID_KEYSTORE:?Set ANDROID_KEYSTORE to the persistent release keystore path.}"
+: "${ANDROID_KEY_ALIAS:?Set ANDROID_KEY_ALIAS to the release key alias.}"
+: "${ANDROID_KEYSTORE_PASSWORD:?Set ANDROID_KEYSTORE_PASSWORD.}"
+ANDROID_KEY_PASSWORD=${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}
+export ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD
 
 for tool in "$AAPT" "$ZIPALIGN" "$APKSIGNER" javac keytool; do
     if ! command -v "$tool" >/dev/null 2>&1 && [ ! -x "$tool" ]; then
@@ -65,8 +71,9 @@ javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d "$CLASSES_DIR" \
     "$PROJECT_DIR/src/com/avistatic/simplenote/MainActivity.java"
 
 if [ "$DEX_TOOL" = d8 ]; then
+    jar cf "$CLASSES_JAR" -C "$CLASSES_DIR" .
     "$BUILD_TOOLS_DIR/d8" --lib "$ANDROID_JAR" --min-api 23 \
-        --output "$DEX_DIR" "$CLASSES_DIR"
+        --output "$DEX_DIR" "$CLASSES_JAR"
 else
     "$BUILD_TOOLS_DIR/dx" --dex --output="$DEX_DIR/classes.dex" "$CLASSES_DIR"
 fi
@@ -80,12 +87,13 @@ fi
 )
 "$ZIPALIGN" -f 4 "$APK_BASE" "$APK_ALIGNED"
 mkdir -p "$BUILD_DIR"
-keytool -genkeypair -noprompt -keystore "$KEYSTORE" -storepass android \
-    -keypass android -alias simplenote-debug -dname "CN=SimpleNote Debug" \
-    -keyalg RSA -keysize 2048 -validity 10000
-"$APKSIGNER" sign --ks "$KEYSTORE" --ks-pass pass:android \
-    --key-pass pass:android --v4-signing-enabled false \
+if [ ! -f "$ANDROID_KEYSTORE" ]; then
+    echo "Release keystore not found: $ANDROID_KEYSTORE" >&2
+    exit 1
+fi
+"$APKSIGNER" sign --ks "$ANDROID_KEYSTORE" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+    --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+    --key-pass env:ANDROID_KEY_PASSWORD --v4-signing-enabled false \
     --out "$REPO_DIR/simplenote.apk" "$APK_ALIGNED"
 "$APKSIGNER" verify "$REPO_DIR/simplenote.apk"
-rm -f "$KEYSTORE"
 printf 'Created %s\n' "$REPO_DIR/simplenote.apk"

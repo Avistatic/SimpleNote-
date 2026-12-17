@@ -1,3 +1,6 @@
 /android/build/
 /simplenote.apk
 /simplenote.apk.idsig
+*.jks
+*.keystore
+*.p12
