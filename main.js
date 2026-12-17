@@ -170,11 +170,15 @@ list.addEventListener('contextmenu', (e) => e.preventDefault());
 
 const searchBtn = document.getElementById('srchglass');
 const searchBar = document.getElementById('navbox');
+const backupActions = document.querySelector('.backup-actions');
+backupActions.style.display = 'none';
 function searchVisible() {
 if (searchBar.style.visibility === "visible") {
     searchBar.style.visibility = "hidden";
+    backupActions.style.display = 'none';
   } else {
     searchBar.style.visibility = "visible";
+    backupActions.style.display = '';
   }
 }
 searchBtn.addEventListener('click', searchVisible);
