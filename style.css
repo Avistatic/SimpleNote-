@@ -122,6 +122,9 @@ label{
   margin: 0 auto;
   max-width: 100%;
   background-color: white;
+
+  user-select: none;
+  -webkit-user-select: none;
   
 }
 
